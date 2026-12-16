@@ -62,3 +62,21 @@ Each calculator has a fun Hinglish name plus its standard search name, 6–7 FAQ
 - **Rates:** PPF 7.1% and SSY 8.2% are the government-notified rates for Oct–Dec 2026. Tax slabs are FY 2026-27. EPF 8.25% is an assumption. All of these need checking every quarter.
 
 See `HANDOVER.md` for brand rules, decisions made, and the open change list.
+
+## Can I afford it? (car pages)
+
+A separate section for car affordability, kept out of the blog feed. It's linked from the Playground (banner above the calculator groups) and the footer.
+
+| Route | Page |
+|---|---|
+| `#can-i-afford` | Hub: five Tata cars, the 20-4-20 check |
+| `#can-i-afford-tata-tiago` | Tata Tiago |
+| `#can-i-afford-tata-punch` | Tata Punch |
+| `#can-i-afford-tata-altroz` | Tata Altroz |
+| `#can-i-afford-tata-nexon` | Tata Nexon |
+| `#can-i-afford-tata-harrier` | Tata Harrier |
+
+- `afford-data.js` holds all the content: prices, variants, the article text, the Fibly way line and FAQs for each car. Prices were last checked on 17 December 2026, Delhi. Refresh them and the derived numbers (EMI, total, salary needed) together.
+- `afford.js` renders the hub and car pages, the calculator (EMI + fuel + upkeep vs take-home pay) and FAQPage JSON-LD.
+- Defaults: 20% down, 5 years at 9%, 800 km a month. Verdict: comfortable if car costs ≤ 20% of take-home and all EMIs ≤ 40%; a stretch up to 30% / 50%.
+- To add a car, add an object to `cars` in `afford-data.js`. Routing picks it up automatically.

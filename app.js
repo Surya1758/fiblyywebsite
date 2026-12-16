@@ -17,7 +17,7 @@ const setMeta = (t, d) => { document.title = t; document.querySelector('meta[nam
 const pages = [...document.querySelectorAll('.page')];
 function show(name) {
   pages.forEach(p => p.hidden = p.dataset.page !== name);
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name));
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (name === 'afford' ? 'playground' : name)));
   $('nav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false');
 }
 let last = null;
@@ -29,10 +29,11 @@ function route() {
   if (['way', 'playground', 'resources', 'book', 'home'].includes(h)) page = h;
   else if (h === 'join') { page = 'home'; scrollTo = 'join'; }
   else if (P && P.has(h)) page = 'playground';
+  else if (window.FiblyAfford && window.FiblyAfford.has(h)) page = 'afford';
   else if (h.startsWith('claim-')) page = 'book';
   else if (h.startsWith('read-')) page = 'resources';
   show(page); if (!isPb(h) && $('pbDlg').open) $('pbDlg').close();
-  const [t, d] = META[page]; setMeta(t, d);
+  const [t, d] = page === 'afford' ? window.FiblyAfford.route(h) : META[page]; setMeta(t, d);
   if (page === 'playground' && P) P.route(h);
   if (page === 'book') applyCode(h.startsWith('claim-') ? h.slice(6) : null);
   if (page === 'resources') openRead(h.startsWith('read-') ? h.slice(5) : null);

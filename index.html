@@ -496,11 +496,14 @@ h1,h2,h3,h4,p{margin:0}h1,h2{font-weight:700;letter-spacing:-.045em;line-height:
 .tic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(20,20,23,.04);transition:transform .35s var(--spring)}.tool:hover .tic{transform:rotate(-6deg) scale(1.06)}.tic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .c-ev .tic{background:#F8E2FF;color:var(--orc7)}.c-in .tic{background:var(--v100);color:var(--v700)}.c-go .tic{background:#DCE9FF;color:var(--sky7)}.c-sc .tic{background:var(--mint1);color:var(--mint7)}.c-tx .tic{background:var(--amb1);color:var(--amb7)}
 @media(max-width:860px){.grp{grid-template-columns:1fr;gap:18px}.ghead{position:static}.ghead p{max-width:none}}
+.afband{display:flex;align-items:center;gap:18px;margin:0 0 8px;padding:22px 26px;border-radius:24px;background:var(--v50);text-decoration:none;box-shadow:inset 0 0 0 1px var(--v100);transition:transform .22s var(--ease)}.afband:hover{transform:translateY(-2px)}.afband>span:nth-child(2){display:grid;gap:3px;flex:1}.afband .std{font-size:13px;font-weight:700;color:var(--orc7)}.afband b{font-size:19px;letter-spacing:-.02em}.afband small{font-size:14px;color:var(--i600)}.afband .tic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#fff;color:var(--orc7);flex:none}.afband .tic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.afband .go{font-size:14px;font-weight:600;color:var(--v700);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}.afband .go svg{width:18px;height:auto;aspect-ratio:1}
+@media(max-width:640px){.afband{flex-wrap:wrap;padding:20px}.afband .go{width:100%}}
 .none{padding:40px;text-align:center;color:var(--i500)}
 @media(max-width:860px){.feat{grid-template-columns:1fr}#pgList{padding-top:28px}}
 </style>
 <div class="wrap" id="pgList">
  <div class="feat" id="pgFeat"></div>
+<a class="afband" href="#can-i-afford"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5V12l2-5h10l2 5v4.5"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg></span><span><span class="std">New · Can I afford it?</span><b>Thinking of a new car? Check the salary it really needs.</b><small>Tiago, Punch, Altroz, Nexon and Harrier, with EMI, fuel and insurance in one number.</small></span><span class="go">See the cars <svg><use href="#i-arrow"/></svg></span></a>
  <div class="tgrid" id="pgGrid"></div>
  <p class="none" id="pgNone" hidden>No calculator matches that yet. Try "SIP", "loan" or "tax".</p>
 </div>
@@ -539,6 +542,39 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 @media(max-width:520px){.cin,.cout{padding:22px;border-radius:22px}.xr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.xr select{grid-column:1}.xr button{justify-self:end}}
 </style>
 <div class="wrap tv" id="pgTool" hidden></div>
+</div>
+
+<!-- ===================== CAN I AFFORD IT? ===================== -->
+<div class="page" data-page="afford" hidden>
+<style>
+.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--i500);margin-bottom:22px}.crumb a{color:var(--v700);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb span[aria-current]{color:var(--i700)}
+.afhero{margin:12px 12px 0;border-radius:40px;background:var(--frost-orc);padding:64px 0 60px;position:relative;overflow:hidden}.afhero::after{content:"";position:absolute;left:-140px;bottom:-180px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle at 60% 40%,#fff,var(--v200) 55%,var(--v500));opacity:.4}
+.afhero .wrap{position:relative;z-index:1}.afhero h1{font-size:clamp(40px,6vw,68px);max-width:860px}.afhero .lead{max-width:640px;margin-top:18px}.afchk{margin-top:22px;font-size:13px;font-weight:600;color:var(--i500)}
+.afhub{padding:48px 24px 100px}.afgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.afcard{display:flex;flex-direction:column;gap:8px;padding:26px;border-radius:26px;background:#fff;box-shadow:var(--sh1);text-decoration:none;transition:transform .22s var(--ease),box-shadow .22s}.afcard:hover{transform:translateY(-3px);box-shadow:var(--sh2),0 0 0 1px var(--v200)}
+.aftop{display:flex;justify-content:space-between;align-items:center}.afseg{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--i500);background:var(--i50);padding:6px 10px;border-radius:8px}
+.afcard .tic,.afpage .tic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--v100);color:var(--v700)}.afcard .tic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.afcard .std{font-size:13px;font-weight:600;color:var(--orc7);margin-top:10px}.afcard h3{font-size:22px;letter-spacing:-.03em}
+.afstat{display:grid;gap:0;margin-top:10px}.afstat>span{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--i100);font-size:14px}.afstat small{color:var(--i500);font-size:14px}.afstat b{text-align:right;font-variant-numeric:tabular-nums}.afstat i{font-style:normal;font-weight:500;color:var(--i500);font-size:12px;margin-left:2px}
+.afcard .go{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:var(--v700);display:inline-flex;gap:6px;align-items:center}.afcard .go svg{width:18px;height:auto;aspect-ratio:1}
+.afrule{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;margin-top:96px;padding-top:56px;border-top:1px solid var(--i100)}
+.rtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rtile{padding:22px;border-radius:22px;background:var(--frost);box-shadow:var(--glass);display:grid;gap:4px;align-content:start}.rtile b{font-size:34px;letter-spacing:-.05em;color:var(--v700);line-height:1}.rtile span{font-weight:700;font-size:14px}.rtile p{font-size:14px;color:var(--i600);line-height:1.5;margin-top:6px}
+.rtiles.dk{margin-top:44px}.rtiles.dk .rtile{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.rtiles.dk .rtile b{color:var(--v300)}.rtiles.dk .rtile span{color:#fff}.rtiles.dk .rtile p{color:var(--i300)}
+.afnext{margin-top:80px;padding:36px;border-radius:28px;background:var(--v50);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}.afnext>div:first-child{display:grid;gap:8px;max-width:620px}.afnext .m{width:42px;height:42px}.afnext h2{font-size:26px;letter-spacing:-.03em}.afnext p{color:var(--i600)}.afnext .acts{display:flex;gap:10px;flex-wrap:wrap}
+.afpage{padding-top:28px}.afintro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start;margin-bottom:88px}.afintro .afhead{margin:0}.afintro .afkey{margin:0}.afhead h1{font-size:clamp(36px,5vw,60px)}
+.afans{margin-top:8px;padding:24px 26px;border-radius:24px;background:var(--frost);box-shadow:var(--glass);display:grid;gap:10px}.afq{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--v700)}.afans p{font-size:18px;line-height:1.6;color:var(--i800,#26262D)}.afans b{color:var(--v800)}.afans small{font-size:13px;color:var(--i500)}
+.afkey{max-width:720px;margin:0 0 72px;padding:24px 26px;border-radius:24px;background:#fff;box-shadow:var(--sh1)}.afkey h2{font-size:22px;letter-spacing:-.03em;margin-bottom:12px}.afkey table{width:100%;border-collapse:collapse;font-size:16px}.afkey th{text-align:left;font-weight:500;color:var(--i600);padding:13px 0;border-top:1px solid var(--i100)}.afkey td{text-align:right;font-weight:700;padding:13px 0;border-top:1px solid var(--i100);font-variant-numeric:tabular-nums}.afkey tr.hl th,.afkey tr.hl td{color:var(--v800);border-top:2px solid var(--v300)}.afkey .note-s{margin-top:10px}
+.afcalc{margin-bottom:24px}.afv{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));width:100%}.afv button{min-height:56px;line-height:1.2;padding:6px 8px}.afv small{display:block;font-size:11px;font-weight:500;color:var(--i500);margin-top:2px}
+.afv-mint{background:linear-gradient(90deg,#fff,#9FF0CF)!important;-webkit-background-clip:text!important;background-clip:text!important}.afv-amb{background:linear-gradient(90deg,#fff,#FFD592)!important;-webkit-background-clip:text!important;background-clip:text!important}.afv-cor{background:linear-gradient(90deg,#fff,#FFA5A3)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.afart{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:72px;margin-top:96px;padding-top:56px;border-top:1px solid var(--i100)}
+.afbody{display:grid;gap:44px;max-width:700px}.afbody h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em;margin-bottom:14px}.afbody p{font-size:17px;line-height:1.75;color:var(--i700,#3A3A44)}.afbody p+p{margin-top:14px}.afbody b{color:var(--i900)}
+.afside h2{font-size:18px;margin-bottom:14px}.afsticky{position:sticky;top:96px}
+.afway{margin:96px 12px 0}.awg .lead{margin-top:18px}.awg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}.awnum{padding:28px;border-radius:26px;background:rgba(171,160,255,.1);border:1px solid rgba(171,160,255,.25)}.awnum p{font-size:18px;line-height:1.6;color:#fff}.awnum b{color:var(--v200)}.awnum small{display:block;margin-top:12px;font-size:13px;color:var(--i400)}
+.afdis{margin:40px 0 100px}
+@media(max-width:960px){.afintro{grid-template-columns:1fr;gap:32px;margin-bottom:64px}.afart,.awg,.afrule{grid-template-columns:1fr;gap:40px}.afsticky{position:static}.rtiles{grid-template-columns:1fr}.afhero{border-radius:28px;margin:8px 8px 0;padding:48px 0 44px}.afway{margin:64px 8px 0}}
+@media(max-width:520px){.afgrid{grid-template-columns:1fr}.afans p{font-size:16px}.afnext{padding:24px}.afnext .acts .btn{flex:1 1 100%}.afv small{display:none}.afv button{min-height:44px}}
+</style>
+<div id="afRoot"></div>
 </div>
 
 <!-- ===================== RESOURCES ===================== -->
@@ -770,7 +806,7 @@ article.rc{cursor:default}article.rc:hover{transform:none;box-shadow:var(--sh1)}
   <div class="g">
    <div><a href="#home" aria-label="Fibly home"><svg class="lg" viewBox="0 0 870.92 300" role="img" aria-label="Fibly"><use href="#lockup"/></svg></a><p>Every good decision builds on the last. A behavioural decision layer for India's investors.</p><ul class="soc" aria-label="Fibly on social media"><li><a href="#" aria-label="Fibly on Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></svg></a></li><li><a href="#" aria-label="Fibly on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="9.5" width="3.4" height="10.5" rx=".6"/><circle cx="5.7" cy="5.8" r="2"/><path d="M10 9.5h3.2v1.5c.6-1 1.8-1.8 3.5-1.8 2.6 0 3.6 1.7 3.6 4.4V20h-3.4v-5.6c0-1.3-.4-2.2-1.6-2.2s-1.9.9-1.9 2.2V20H10z"/></svg></a></li><li><a href="#" aria-label="Fibly on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.2 4h2.9l-6.3 7.2L21.2 20h-5.8l-4.5-5.9L5.7 20H2.8l6.7-7.7L2.4 4h5.9l4.1 5.4zm-1 14.3h1.6L7.5 5.6H5.8z"/></svg></a></li><li><a href="#" aria-label="Fibly on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"/></svg></a></li></ul></div>
    <div><h4>Fibly</h4><ul><li><a href="#home">Home</a></li><li><a href="#way">The Fibly way</a></li><li><a href="#book">Book a free call</a></li><li><a href="#join">Join the waitlist</a></li></ul></div>
-   <div><h4>Popular calculators</h4><ul><li><a href="#paisa-kahan-gaya">Budget calculator</a></li><li><a href="#sip-calculator">SIP calculator</a></li><li><a href="#income-tax-calculator">Income tax calculator</a></li><li><a href="#emi-calculator">EMI calculator</a></li><li><a href="#playground">All 20 tools</a></li></ul></div>
+   <div><h4>Popular calculators</h4><ul><li><a href="#paisa-kahan-gaya">Budget calculator</a></li><li><a href="#sip-calculator">SIP calculator</a></li><li><a href="#income-tax-calculator">Income tax calculator</a></li><li><a href="#emi-calculator">EMI calculator</a></li><li><a href="#can-i-afford">Can I afford a car?</a></li><li><a href="#playground">All 20 tools</a></li></ul></div>
    <div><h4>Read</h4><ul><li><a href="#resources">Blogs and articles</a></li><li><a href="#resources">Reports</a></li><li><a href="#resources">Playbooks</a></li></ul></div>
   </div>
   <div class="legal">
@@ -780,6 +816,8 @@ article.rc{cursor:default}article.rc:hover{transform:none;box-shadow:var(--sh1)}
  </div>
 </footer>
 <script src="calc.js"></script>
+<script src="afford-data.js"></script>
+<script src="afford.js"></script>
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 
