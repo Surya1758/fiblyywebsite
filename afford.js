@@ -41,19 +41,17 @@ const VERDICT = [['Comfortable', 'mint'], ['A stretch', 'amb'], ['Not yet', 'cor
 function hub() {
   const cards = D.cars.map(c => {
     const pop = c.variants[1][1], m = model(c, defaults(c));
-    return `<a class="afcard" href="#${PFX}-${c.slug}"><span class="aftop"><span class="tic">${CAR_ICO}</span><span class="afseg">${esc(c.seg)}</span></span>
-      <span class="std">${esc(c.quirky)}</span><h3>Can I afford a ${esc(c.model)}?</h3>
-      <span class="afstat"><span><small>Ex-showroom</small><b>${esc(c.range.replace(/ lakh/g, 'L').replace('₹', '₹'))}</b></span><span><small>Popular variant, on-road</small><b>${lakh(pop)}</b></span><span><small>Comfortable from</small><b>${inr(Math.round(m.comfy / 1000) * 1000)}<i>/mo take-home</i></b></span></span>
-      <span class="go">Check the maths ${ARW}</span></a>`;
+    return `<a class="afrow" data-q="${esc((c.model + ' ' + c.seg + ' ' + c.quirky + ' ' + c.fuelName).toLowerCase())}" href="#${PFX}-${c.slug}" aria-label="Can I afford a ${esc(c.model)}?"><span><b>${esc(c.model)}</b><small>${esc(c.seg)} · ${esc(c.range.replace(/ lakh/g, 'L'))} ex-showroom</small></span><span class="afc"><b>${inr(Math.round(m.comfy / 1000) * 1000)}/mo</b><small>take-home for comfort</small></span>${ARW}</a>`;
   }).join('');
   return `<section class="afhero" aria-labelledby="h-af"><div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="#playground">Finance Playground</a><span>/</span><span aria-current="page">Can I afford it?</span></nav>
     <span class="kicker">Can I afford it?</span><h1 id="h-af">The honest car maths, before the showroom.</h1>
-    <p class="lead">Pick a car. We'll show what it really costs every month (EMI, fuel, insurance and servicing) and the take-home salary that makes it comfortable. Then put in your own numbers.</p>
-    <p class="afchk">Prices last checked ${esc(D.checked)} · Delhi on-road estimates · loan rate ${D.rate}% by default</p></div></section>
-  <div class="wrap afhub"><div class="afgrid">${cards}</div>
-  <section class="afrule" aria-labelledby="h-rule"><div><span class="kicker">How we work it out</span><h2 class="h2" id="h-rule">The 20-4-20 check</h2><p class="lead">Our take on the classic 20/4/10 car rule, adjusted for take-home pay in India. It's a guide, not a law, but it keeps a car from quietly eating your savings.</p></div>
-    <div class="rtiles">${RULE.map(([a, b, t]) => `<div class="rtile"><b>${a}</b><span>${b}</span><p>${t}</p></div>`).join('')}</div></section>
+    <p class="lead">Pick a car to see what it really costs each month, and the salary that makes it comfortable.</p>
+    <div class="inp search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9494A0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="afSearch" type="search" placeholder="Search: Nexon, SUV, hatchback…" aria-label="Search cars" aria-controls="afList"></div>
+    <p class="afchk">Prices last checked ${esc(D.checked)} · Delhi on-road estimates · loan rate ${D.rate}% by default</p><img class="afcar" src="car-hero.png" width="294" height="228" alt="Rear view of a purple Tata sedan"></div></section>
+  <div class="wrap afhub"><div class="aflist" id="afList" role="list">${cards}</div><p class="none" id="afNone" hidden>No car matches that yet. Try "SUV", "hatchback" or a model name, or use the <a href="#emi-calculator">EMI calculator</a>.</p>
+  <section class="afrule" aria-labelledby="h-rule"><div class="afrh"><div><span class="kicker">How we work it out</span><h2 class="h2" id="h-rule">The 20-4-20 check</h2></div><p class="lead">How every number above is worked out. Three checks, in this order. A guide, not a law.</p></div>
+    <div class="rtiles">${RULE.map(([a, b, t], k) => `<div class="rtile"><em>${String(k + 1).padStart(2, '0')}</em><b>${a}</b><span>${b}</span><i class="rm" aria-hidden="true"><u style="width:${[20, 80, 20][k]}%"></u></i><p>${t}</p></div>`).join('')}</div></section>
   <section class="afnext"><div>${MARK}<h2>More cars coming soon</h2><p>We're starting with five Tatas. Want a car checked that isn't here yet? Run the numbers in the EMI calculator for now, or talk it through with an adviser.</p></div><div class="acts"><a class="btn l" href="#emi-calculator">EMI calculator</a><a class="btn p" href="#book">Book a free call</a></div></section></div>`;
 }
 const defaults = c => ({ v: 1, price: c.variants[1][1], dp: 20, rate: D.rate, ten: 5, pay: c.pay, oth: 0, km: 800, mil: c.mileage, fp: c.fuel, up: c.upkeep });
@@ -142,6 +140,12 @@ document.addEventListener('input', e => {
   else return;
   if (el.dataset.ar === 'price' || el.dataset.an === 'price') syncVariant();
   compute();
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'afSearch') return;
+  const q = e.target.value.trim().toLowerCase(); let n = 0;
+  document.querySelectorAll('#afList .afrow').forEach(a => { const ok = !q || q.split(/\s+/).every(w => a.dataset.q.includes(w)); a.hidden = !ok; if (ok) n++; });
+  $('afNone').hidden = n > 0;
 });
 document.addEventListener('change', e => { const el = e.target; if (cur && el.dataset.an && el.closest('#aIn')) { const i = IN(cur).find(q => q.id === el.dataset.an); el.value = fmtIn(vals[i.id], i); } });
 document.addEventListener('click', e => {
